@@ -1,0 +1,11 @@
+.godot/
+build/
+android/
+addons/admob/android/bin/
+addons/admob/ios/bin/
+addons/admob/downloads/
+*.apk
+*.aab
+*.idsig
+*.keystore
+*.jks

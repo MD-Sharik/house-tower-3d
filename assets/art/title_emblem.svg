@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 96">
+  <defs>
+    <linearGradient id="roofGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFE0A3"/>
+      <stop offset="100%" stop-color="#E6AC65"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(8, 8)">
+    <polygon points="36,2 72,22 36,38 0,22" fill="url(#roofGrad)" stroke="#7A3E0A" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="0,22 36,38 36,80 0,64" fill="#E82424" stroke="#7A3E0A" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="72,22 36,38 36,80 72,64" fill="#B51717" stroke="#7A3E0A" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M10,56 L10,43 A6,6 0 0,1 24,49 L24,62 Z" fill="#BCE6FF" stroke="#FFFFFF" stroke-width="2.5"/>
+    <path d="M48,62 L48,49 A6,6 0 0,1 62,43 L62,56 Z" fill="#BCE6FF" stroke="#FFFFFF" stroke-width="2.5"/>
+  </g>
+</svg>

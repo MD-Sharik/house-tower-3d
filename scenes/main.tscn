@@ -1,0 +1,1003 @@
+[gd_scene load_steps=29 format=3 uid="uid://house_tower_main"]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/scenery.gd" id="2_scenery"]
+[ext_resource type="Script" path="res://scripts/sound_fx.gd" id="3_sfx"]
+[ext_resource type="Texture2D" path="res://assets/art/boot_splash.png" id="4_splash"]
+[ext_resource type="Texture2D" path="res://assets/art/title_emblem.svg" id="5_emblem"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_pause.svg" id="6_pause"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_sound_on.svg" id="7_sound"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_trophy.svg" id="8_trophy"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_play.svg" id="9_play"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_palette.svg" id="10_palette"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_help.svg" id="11_help"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_settings.svg" id="12_settings"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_restart.svg" id="13_restart"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_home.svg" id="14_home"]
+[ext_resource type="Script" path="res://scripts/ad_manager.gd" id="15_admgr"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.0, 0.50, 1.0, 1.0)
+sky_horizon_color = Color(0.45, 0.85, 1.0, 1.0)
+sky_curve = 0.25
+ground_bottom_color = Color(0.58, 0.90, 1.0, 1.0)
+ground_horizon_color = Color(0.45, 0.85, 1.0, 1.0)
+ground_curve = 0.20
+sun_angle_max = 18.0
+
+[sub_resource type="Sky" id="Sky_world"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_world"]
+background_mode = 2
+sky = SubResource("Sky_world")
+ambient_light_source = 3
+ambient_light_color = Color(0.92, 0.95, 1.0, 1.0)
+ambient_light_energy = 0.78
+tonemap_mode = 2
+tonemap_white = 1.15
+glow_enabled = true
+glow_intensity = 0.35
+glow_bloom = 0.18
+glow_hdr_threshold = 1.05
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+bg_color = Color(0.07, 0.13, 0.24, 0.88)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1.0, 1.0, 1.0, 0.32)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+content_margin_left = 24.0
+content_margin_top = 22.0
+content_margin_right = 24.0
+content_margin_bottom = 22.0
+shadow_color = Color(0.0, 0.0, 0.0, 0.35)
+shadow_size = 18
+shadow_offset = Vector2(0, 8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pill"]
+bg_color = Color(0.12, 0.22, 0.38, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1.0, 0.86, 0.35, 0.45)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_primary"]
+bg_color = Color(0.96, 0.50, 0.08, 1.0)
+border_width_bottom = 5
+border_color = Color(0.70, 0.32, 0.03, 1.0)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_primary_hover"]
+bg_color = Color(1.0, 0.58, 0.14, 1.0)
+border_width_bottom = 5
+border_color = Color(0.76, 0.36, 0.05, 1.0)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_secondary"]
+bg_color = Color(0.15, 0.28, 0.48, 0.92)
+border_width_bottom = 4
+border_color = Color(0.08, 0.16, 0.30, 1.0)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_icon_btn"]
+bg_color = Color(0.08, 0.16, 0.28, 0.68)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1.0, 1.0, 1.0, 0.36)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_bg"]
+bg_color = Color(0.05, 0.12, 0.24, 0.55)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_fill"]
+bg_color = Color(1.0, 1.0, 1.0, 1.0)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_revive"]
+bg_color = Color(0.11, 0.68, 0.30, 1.0)
+border_width_bottom = 5
+border_color = Color(0.06, 0.45, 0.18, 1.0)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_double"]
+bg_color = Color(0.15, 0.48, 0.92, 1.0)
+border_width_bottom = 4
+border_color = Color(0.08, 0.30, 0.65, 1.0)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_world")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.92388, -0.241845, 0.296198, 0.0, 0.774597, 0.632456, -0.382683, -0.584313, 0.715635, 6.0, 12.0, 8.0)
+light_color = Color(1.0, 0.97, 0.90, 1.0)
+light_energy = 1.12
+shadow_enabled = true
+shadow_bias = 0.03
+shadow_blur = 2.4
+
+[node name="CameraRig" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.2, 4.2, 8.2)
+fov = 38.0
+far = 180.0
+
+[node name="Scenery" type="Node3D" parent="."]
+script = ExtResource("2_scenery")
+
+[node name="TowerRoot" type="Node3D" parent="."]
+
+[node name="DebrisRoot" type="Node3D" parent="."]
+
+[node name="SoundFX" type="Node" parent="."]
+script = ExtResource("3_sfx")
+
+[node name="AdManager" type="Node" parent="."]
+script = ExtResource("15_admgr")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HUD" type="Control" parent="CanvasLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopBar" type="MarginContainer" parent="CanvasLayer/HUD"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 150.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 18
+
+[node name="HBox" type="HBoxContainer" parent="CanvasLayer/HUD/TopBar"]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="PauseButton" type="Button" parent="CanvasLayer/HUD/TopBar/HBox"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_icon_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_icon_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_icon_btn")
+icon = ExtResource("6_pause")
+icon_alignment = 1
+expand_icon = true
+
+[node name="ScoreBox" type="VBoxContainer" parent="CanvasLayer/HUD/TopBar/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer/HUD/TopBar/HBox/ScoreBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.04, 0.14, 0.28, 0.55)
+theme_override_colors/font_outline_color = Color(0.06, 0.18, 0.36, 0.9)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 60
+text = "0"
+horizontal_alignment = 1
+
+[node name="FloorInfoLabel" type="Label" parent="CanvasLayer/HUD/TopBar/HBox/ScoreBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.98, 1.0, 0.95)
+theme_override_colors/font_outline_color = Color(0.06, 0.18, 0.36, 0.85)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 14
+text = "FLOOR 0  •  AREA 100%"
+horizontal_alignment = 1
+
+[node name="AreaBar" type="ProgressBar" parent="CanvasLayer/HUD/TopBar/HBox/ScoreBox"]
+custom_minimum_size = Vector2(160, 10)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_bar_fill")
+value = 100.0
+show_percentage = false
+
+[node name="MuteButton" type="Button" parent="CanvasLayer/HUD/TopBar/HBox"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_icon_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_icon_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_icon_btn")
+icon = ExtResource("7_sound")
+icon_alignment = 1
+expand_icon = true
+
+[node name="ComboLabel" type="Label" parent="CanvasLayer/HUD"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -180.0
+offset_top = 152.0
+offset_right = 180.0
+offset_bottom = 194.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.16, 0.32, 0.9)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 26
+text = "PERFECT!"
+horizontal_alignment = 1
+
+[node name="StartOverlay" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Layout" type="VBoxContainer" parent="CanvasLayer/StartOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopMargin" type="MarginContainer" parent="CanvasLayer/StartOverlay/Layout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 42
+theme_override_constants/margin_right = 20
+
+[node name="HeaderBox" type="VBoxContainer" parent="CanvasLayer/StartOverlay/Layout/TopMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="TitleBanner" type="HBoxContainer" parent="CanvasLayer/StartOverlay/Layout/TopMargin/HeaderBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="HouseEmblem" type="TextureRect" parent="CanvasLayer/StartOverlay/Layout/TopMargin/HeaderBox/TitleBanner"]
+custom_minimum_size = Vector2(72, 78)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("5_emblem")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitlePill" type="PanelContainer" parent="CanvasLayer/StartOverlay/Layout/TopMargin/HeaderBox/TitleBanner"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_btn_primary")
+
+[node name="TitleText" type="Label" parent="CanvasLayer/StartOverlay/Layout/TopMargin/HeaderBox/TitleBanner/TitlePill"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.45, 0.20, 0.02, 1.0)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 28
+text = "HOUSE TOWER 3D"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TaglineLabel" type="Label" parent="CanvasLayer/StartOverlay/Layout/TopMargin/HeaderBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.96)
+theme_override_colors/font_outline_color = Color(0.05, 0.16, 0.34, 0.85)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+text = "Stack floors high • Misaligned parts slice away!"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="CanvasLayer/StartOverlay/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="BottomMargin" type="MarginContainer" parent="CanvasLayer/StartOverlay/Layout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 86
+
+[node name="Card" type="PanelContainer" parent="CanvasLayer/StartOverlay/Layout/BottomMargin"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="CanvasLayer/StartOverlay/Layout/BottomMargin/Card"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="StatsPill" type="PanelContainer" parent="CanvasLayer/StartOverlay/Layout/BottomMargin/Card/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pill")
+
+[node name="BestLabel" type="Label" parent="CanvasLayer/StartOverlay/Layout/BottomMargin/Card/VBox/StatsPill"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1.0, 0.90, 0.48, 1.0)
+theme_override_font_sizes/font_size = 16
+text = "BEST: 0   •   STREAK: 0"
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="CanvasLayer/StartOverlay/Layout/BottomMargin/Card/VBox"]
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_primary")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_primary_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_primary_hover")
+text = "PLAY NOW"
+icon = ExtResource("9_play")
+expand_icon = true
+
+[node name="ActionRow" type="HBoxContainer" parent="CanvasLayer/StartOverlay/Layout/BottomMargin/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ThemesButton" type="Button" parent="CanvasLayer/StartOverlay/Layout/BottomMargin/Card/VBox/ActionRow"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary")
+text = "THEMES"
+icon = ExtResource("10_palette")
+expand_icon = true
+
+[node name="HowToButton" type="Button" parent="CanvasLayer/StartOverlay/Layout/BottomMargin/Card/VBox/ActionRow"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary")
+text = "HOW TO"
+icon = ExtResource("11_help")
+expand_icon = true
+
+[node name="SettingsButton" type="Button" parent="CanvasLayer/StartOverlay/Layout/BottomMargin/Card/VBox/ActionRow"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary")
+text = "SETTINGS"
+icon = ExtResource("12_settings")
+expand_icon = true
+
+[node name="ThemesOverlay" type="ColorRect" parent="CanvasLayer"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.06, 0.14, 0.62)
+
+[node name="CenterBox" type="CenterContainer" parent="CanvasLayer/ThemesOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="CanvasLayer/ThemesOverlay/CenterBox"]
+custom_minimum_size = Vector2(430, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="CanvasLayer/ThemesOverlay/CenterBox/Card"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="CanvasLayer/ThemesOverlay/CenterBox/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1.0, 0.92, 0.45, 1.0)
+theme_override_font_sizes/font_size = 26
+text = "HOUSE THEMES"
+horizontal_alignment = 1
+
+[node name="ThemeList" type="VBoxContainer" parent="CanvasLayer/ThemesOverlay/CenterBox/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CloseButton" type="Button" parent="CanvasLayer/ThemesOverlay/CenterBox/Card/VBox"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_primary")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_primary_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_primary_hover")
+text = "DONE"
+
+[node name="HowToOverlay" type="ColorRect" parent="CanvasLayer"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.06, 0.14, 0.62)
+
+[node name="CenterBox" type="CenterContainer" parent="CanvasLayer/HowToOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="CanvasLayer/HowToOverlay/CenterBox"]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="CanvasLayer/HowToOverlay/CenterBox/Card"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="CanvasLayer/HowToOverlay/CenterBox/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1.0, 0.92, 0.45, 1.0)
+theme_override_font_sizes/font_size = 26
+text = "HOW TO PLAY"
+horizontal_alignment = 1
+
+[node name="Step1" type="Label" parent="CanvasLayer/HowToOverlay/CenterBox/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.98, 1.0, 1.0)
+theme_override_font_sizes/font_size = 16
+text = "1. TAP TO STACK
+Tap anywhere on the screen to drop the sliding house floor onto the tower."
+autowrap_mode = 3
+
+[node name="Step2" type="Label" parent="CanvasLayer/HowToOverlay/CenterBox/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.98, 1.0, 1.0)
+theme_override_font_sizes/font_size = 16
+text = "2. OVERHANG GETS SLICED
+Any misaligned overhang is cut off and falls away — making the next house narrower!"
+autowrap_mode = 3
+
+[node name="Step3" type="Label" parent="CanvasLayer/HowToOverlay/CenterBox/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.98, 1.0, 1.0)
+theme_override_font_sizes/font_size = 16
+text = "3. PERFECT STREAKS
+Land cleanly to earn combo points. Reach 5 Perfects in a row to widen your house!"
+autowrap_mode = 3
+
+[node name="CloseButton" type="Button" parent="CanvasLayer/HowToOverlay/CenterBox/Card/VBox"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_primary")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_primary_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_primary_hover")
+text = "GOT IT!"
+
+[node name="SettingsOverlay" type="ColorRect" parent="CanvasLayer"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.06, 0.14, 0.62)
+
+[node name="CenterBox" type="CenterContainer" parent="CanvasLayer/SettingsOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="CanvasLayer/SettingsOverlay/CenterBox"]
+custom_minimum_size = Vector2(390, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="CanvasLayer/SettingsOverlay/CenterBox/Card"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="CanvasLayer/SettingsOverlay/CenterBox/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1.0, 0.92, 0.45, 1.0)
+theme_override_font_sizes/font_size = 26
+text = "SETTINGS"
+horizontal_alignment = 1
+
+[node name="SoundToggle" type="Button" parent="CanvasLayer/SettingsOverlay/CenterBox/Card/VBox"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary")
+text = "SOUND: ON"
+
+[node name="HapticsToggle" type="Button" parent="CanvasLayer/SettingsOverlay/CenterBox/Card/VBox"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary")
+text = "HAPTICS: ON"
+
+[node name="VersionLabel" type="Label" parent="CanvasLayer/SettingsOverlay/CenterBox/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.88, 1.0, 0.65)
+theme_override_font_sizes/font_size = 13
+text = "House Tower 3D  •  v1.0.0 Android"
+horizontal_alignment = 1
+
+[node name="CloseButton" type="Button" parent="CanvasLayer/SettingsOverlay/CenterBox/Card/VBox"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_primary")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_primary_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_primary_hover")
+text = "DONE"
+
+[node name="PauseOverlay" type="ColorRect" parent="CanvasLayer"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.06, 0.14, 0.62)
+
+[node name="CenterBox" type="CenterContainer" parent="CanvasLayer/PauseOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="CanvasLayer/PauseOverlay/CenterBox"]
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="CanvasLayer/PauseOverlay/CenterBox/Card"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="CanvasLayer/PauseOverlay/CenterBox/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1.0, 0.92, 0.45, 1.0)
+theme_override_font_sizes/font_size = 28
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="CanvasLayer/PauseOverlay/CenterBox/Card/VBox"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_primary")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_primary_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_primary_hover")
+text = "RESUME"
+icon = ExtResource("9_play")
+expand_icon = true
+
+[node name="RestartButton" type="Button" parent="CanvasLayer/PauseOverlay/CenterBox/Card/VBox"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary")
+text = "RESTART"
+icon = ExtResource("13_restart")
+expand_icon = true
+
+[node name="ToggleRow" type="HBoxContainer" parent="CanvasLayer/PauseOverlay/CenterBox/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SoundBtn" type="Button" parent="CanvasLayer/PauseOverlay/CenterBox/Card/VBox/ToggleRow"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary")
+text = "SOUND: ON"
+
+[node name="HapticsBtn" type="Button" parent="CanvasLayer/PauseOverlay/CenterBox/Card/VBox/ToggleRow"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary")
+text = "HAPTICS: ON"
+
+[node name="HomeButton" type="Button" parent="CanvasLayer/PauseOverlay/CenterBox/Card/VBox"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary")
+text = " HOME"
+icon = ExtResource("14_home")
+icon_alignment = 1
+
+[node name="GameOverOverlay" type="Control" parent="CanvasLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CenterBox" type="CenterContainer" parent="CanvasLayer/GameOverOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -64.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Card" type="PanelContainer" parent="CanvasLayer/GameOverOverlay/CenterBox"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="CanvasLayer/GameOverOverlay/CenterBox/Card"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="GameOverTitle" type="Label" parent="CanvasLayer/GameOverOverlay/CenterBox/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.92)
+theme_override_font_sizes/font_size = 22
+text = "TOWER COMPLETE"
+horizontal_alignment = 1
+
+[node name="NewBestLabel" type="Label" parent="CanvasLayer/GameOverOverlay/CenterBox/Card/VBox"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1.0, 0.86, 0.25, 1.0)
+theme_override_font_sizes/font_size = 17
+text = "★  NEW BEST SCORE!  ★"
+horizontal_alignment = 1
+
+[node name="FinalScoreLabel" type="Label" parent="CanvasLayer/GameOverOverlay/CenterBox/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1.0, 0.92, 0.45, 1.0)
+theme_override_colors/font_outline_color = Color(0.05, 0.1, 0.2, 1.0)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 60
+text = "0"
+horizontal_alignment = 1
+
+[node name="StatsGrid" type="GridContainer" parent="CanvasLayer/GameOverOverlay/CenterBox/Card/VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="FloorsBox" type="PanelContainer" parent="CanvasLayer/GameOverOverlay/CenterBox/Card/VBox/StatsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_pill")
+
+[node name="Label" type="Label" parent="CanvasLayer/GameOverOverlay/CenterBox/Card/VBox/StatsGrid/FloorsBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.86, 1.0, 0.8)
+theme_override_font_sizes/font_size = 12
+text = "FLOORS"
+
+[node name="Val" type="Label" parent="CanvasLayer/GameOverOverlay/CenterBox/Card/VBox/StatsGrid/FloorsBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "0"
+horizontal_alignment = 2
+
+[node name="BestBox" type="PanelContainer" parent="CanvasLayer/GameOverOverlay/CenterBox/Card/VBox/StatsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_pill")
+
+[node name="Label" type="Label" parent="CanvasLayer/GameOverOverlay/CenterBox/Card/VBox/StatsGrid/BestBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.86, 1.0, 0.8)
+theme_override_font_sizes/font_size = 12
+text = "BEST"
+
+[node name="Val" type="Label" parent="CanvasLayer/GameOverOverlay/CenterBox/Card/VBox/StatsGrid/BestBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1.0, 0.90, 0.45, 1.0)
+theme_override_font_sizes/font_size = 20
+text = "0"
+horizontal_alignment = 2
+
+[node name="StreakBox" type="PanelContainer" parent="CanvasLayer/GameOverOverlay/CenterBox/Card/VBox/StatsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_pill")
+
+[node name="Label" type="Label" parent="CanvasLayer/GameOverOverlay/CenterBox/Card/VBox/StatsGrid/StreakBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.86, 1.0, 0.8)
+theme_override_font_sizes/font_size = 12
+text = "MAX STREAK"
+
+[node name="Val" type="Label" parent="CanvasLayer/GameOverOverlay/CenterBox/Card/VBox/StatsGrid/StreakBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "0"
+horizontal_alignment = 2
+
+[node name="AreaBox" type="PanelContainer" parent="CanvasLayer/GameOverOverlay/CenterBox/Card/VBox/StatsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_pill")
+
+[node name="Label" type="Label" parent="CanvasLayer/GameOverOverlay/CenterBox/Card/VBox/StatsGrid/AreaBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.86, 1.0, 0.8)
+theme_override_font_sizes/font_size = 12
+text = "AREA LEFT"
+
+[node name="Val" type="Label" parent="CanvasLayer/GameOverOverlay/CenterBox/Card/VBox/StatsGrid/AreaBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "100%"
+horizontal_alignment = 2
+
+[node name="ReviveButton" type="Button" parent="CanvasLayer/GameOverOverlay/CenterBox/Card/VBox"]
+visible = false
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_revive")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_revive")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_revive")
+text = "REVIVE & CONTINUE (AD)"
+icon = ExtResource("9_play")
+expand_icon = true
+
+[node name="DoubleScoreButton" type="Button" parent="CanvasLayer/GameOverOverlay/CenterBox/Card/VBox"]
+visible = false
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_double")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_double")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_double")
+text = "2X SCORE BONUS (AD)"
+icon = ExtResource("8_trophy")
+expand_icon = true
+
+[node name="ButtonRow" type="HBoxContainer" parent="CanvasLayer/GameOverOverlay/CenterBox/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="RestartButton" type="Button" parent="CanvasLayer/GameOverOverlay/CenterBox/Card/VBox/ButtonRow"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_primary")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_primary_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_primary_hover")
+text = "PLAY AGAIN"
+icon = ExtResource("13_restart")
+expand_icon = true
+
+[node name="HomeButton" type="Button" parent="CanvasLayer/GameOverOverlay/CenterBox/Card/VBox/ButtonRow"]
+custom_minimum_size = Vector2(64, 58)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary")
+icon = ExtResource("14_home")
+icon_alignment = 1
+expand_icon = true
+
+[node name="SplashIntroOverlay" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SplashArt" type="TextureRect" parent="CanvasLayer/SplashIntroOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_splash")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="SplashBanner" type="HBoxContainer" parent="CanvasLayer/SplashIntroOverlay"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -210.0
+offset_top = 86.0
+offset_right = 210.0
+offset_bottom = 176.0
+grow_horizontal = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Emblem" type="TextureRect" parent="CanvasLayer/SplashIntroOverlay/SplashBanner"]
+custom_minimum_size = Vector2(74, 80)
+layout_mode = 2
+texture = ExtResource("5_emblem")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitlePill" type="PanelContainer" parent="CanvasLayer/SplashIntroOverlay/SplashBanner"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_btn_primary")
+
+[node name="TitleText" type="Label" parent="CanvasLayer/SplashIntroOverlay/SplashBanner/TitlePill"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.45, 0.20, 0.02, 1.0)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 28
+text = "HOUSE TOWER 3D"
+horizontal_alignment = 1
+vertical_alignment = 1
